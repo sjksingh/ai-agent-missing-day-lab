@@ -1,0 +1,2 @@
+{"sql": "SELECT company_id, loaded_through FROM data_freshness WHERE company_id = 1", "seconds": 0.16, "columns": ["company_id", "loaded_through"], "rows": [["1.0", "2027-01-01 06:00:00"]], "truncated": false}
+{"sql": "SELECT severity, MEASURE(count) FROM issue_events WHERE company_id = 1 AND created_at >= '2026-12-14T00:00:00Z' AND created_at < '2026-12-21T00:00:00Z' GROUP BY 1", "seconds": 0.133, "columns": ["severity", "measure(issue_events.count)"], "rows": [["high", "957"], ["critical", "350"], ["low", "2029"], ["medium", "1850"]], "truncated": false}

@@ -1,0 +1,12 @@
+missing_day:
+  target: mart_b
+  outputs:
+    mart_b:
+      type: clickhouse
+      driver: http
+      host: 127.0.0.1
+      port: 58124
+      user: dbt_lab
+      password: "{{ env_var('CH_DBT_PASSWORD') }}"
+      schema: mart_b      # a dbt "schema" is a ClickHouse database
+      threads: 1

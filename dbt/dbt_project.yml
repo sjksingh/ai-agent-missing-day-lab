@@ -1,0 +1,11 @@
+# dbt cleans rows, Cube defines numbers
+name: missing_day
+version: "1.0"
+profile: missing_day
+model-paths: [models]
+test-paths: [tests]
+flags: {send_anonymous_usage_stats: false}
+models:
+  missing_day:
+    +materialized: table
+    +persist_docs: {relation: true}   # the description becomes the table's comment, and the agent reads it in its prompt

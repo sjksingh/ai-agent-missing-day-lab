@@ -1,0 +1,12 @@
+cubes:
+  - name: daily_load
+    sql_table: mart_b.daily_load
+    description: "Events per company and day. raw_events arrived from the source, loaded_events are in issue_events, missing_events is the difference."
+    dimensions:
+      - {name: key, sql: "concat(toString(company_id), '-', toString(day))", type: string, primary_key: true}
+      - {name: company_id, sql: company_id, type: number}
+      - {name: day, sql: day, type: time}
+    measures:
+      - {name: raw_events, sql: raw_events, type: sum}
+      - {name: loaded_events, sql: loaded_events, type: sum}
+      - {name: missing_events, sql: missing_events, type: sum}

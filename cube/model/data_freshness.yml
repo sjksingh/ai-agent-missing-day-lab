@@ -1,0 +1,7 @@
+cubes:
+  - name: data_freshness
+    sql_table: mart_b.data_freshness
+    description: "How far the events are loaded, one row per company. Events created at or after loaded_through are not in issue_events."
+    dimensions:
+      - {name: company_id, sql: company_id, type: number, primary_key: true, public: true}
+      - {name: loaded_through, sql: loaded_through, type: time}

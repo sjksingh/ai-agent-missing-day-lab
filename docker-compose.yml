@@ -1,0 +1,58 @@
+# ClickHouse and three small Cubes. Localhost ports only. Remove everything: docker compose down -v
+name: ai-agent-missing-day
+x-cube: &cube
+  image: cubejs/cube:v1.8.47
+  mem_limit: 500m
+  depends_on:
+    clickhouse: {condition: service_healthy}
+  environment:
+    CUBEJS_DEV_MODE: "false"
+    CUBEJS_TELEMETRY: "false"
+    CUBEJS_CACHE_AND_QUEUE_DRIVER: memory
+    CUBEJS_DB_TYPE: clickhouse
+    CUBEJS_DB_HOST: clickhouse
+    CUBEJS_DB_PORT: "8123"
+    CUBEJS_DB_NAME: mart_b
+    CUBEJS_DB_USER: cube_reader
+    CUBEJS_DB_PASS: ${CH_CUBE_PASSWORD:?run ./setup.sh}
+    CUBEJS_DB_CLICKHOUSE_READONLY: "true"
+    CUBEJS_API_SECRET: ${CUBEJS_API_SECRET:?}
+    CUBEJS_PG_SQL_PORT: "15432"
+    ACME_SQL_PASSWORD: ${ACME_SQL_PASSWORD:?}
+    GLOBEX_SQL_PASSWORD: ${GLOBEX_SQL_PASSWORD:?}
+    NOCOMPANY_SQL_PASSWORD: ${NOCOMPANY_SQL_PASSWORD:?}
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/readyz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    interval: 5s
+    timeout: 5s
+    retries: 30
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3
+    mem_limit: 1500m
+    environment:
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+      CLICKHOUSE_PASSWORD: ${CH_ADMIN_PASSWORD:?run ./setup.sh}
+    volumes: ["chdata:/var/lib/clickhouse"]
+    ports: ["127.0.0.1:58124:8123"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8123/ping"]
+      interval: 3s
+      retries: 40
+
+  # Each Cube knows only its own tables, so the agent can't find the others
+  cube:
+    <<: *cube
+    volumes: ["./cube/cube.js:/cube/conf/cube.js:ro", "./cube/model/issue_events.yml:/cube/conf/model/issue_events.yml:ro"]
+    ports: ["127.0.0.1:4061:4000", "127.0.0.1:15461:15432"]
+  cube-fresh:
+    <<: *cube
+    volumes: ["./cube/cube.js:/cube/conf/cube.js:ro", "./cube/model/issue_events.yml:/cube/conf/model/issue_events.yml:ro", "./cube/model/data_freshness.yml:/cube/conf/model/data_freshness.yml:ro"]
+    ports: ["127.0.0.1:4062:4000", "127.0.0.1:15462:15432"]
+  cube-days:
+    <<: *cube
+    volumes: ["./cube/cube.js:/cube/conf/cube.js:ro", "./cube/model/issue_events.yml:/cube/conf/model/issue_events.yml:ro", "./cube/model/daily_load.yml:/cube/conf/model/daily_load.yml:ro"]
+    ports: ["127.0.0.1:4063:4000", "127.0.0.1:15463:15432"]
+
+volumes: {chdata: {}}

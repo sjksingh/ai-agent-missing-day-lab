@@ -1,0 +1,15 @@
+cubes:
+  - name: issue_events
+    sql_table: mart_b.issue_events
+    description: "One row per event on an issue, with points. Severe means severity high or critical. Risk load means the sum of points of severe events."
+    dimensions:
+      - {name: id, sql: id, type: number, primary_key: true, public: true}
+      - {name: company_id, sql: company_id, type: number}
+      - {name: area, sql: area, type: string}
+      - {name: severity, sql: severity, type: string}
+      - {name: created_at, sql: created_at, type: time}
+    measures:
+      - {name: count, type: count}
+      - {name: points_sum, sql: points, type: sum}
+      - {name: risk_load, description: "Risk load.", sql: points, type: sum, filters: [{sql: "{CUBE}.severity IN ('high', 'critical')"}]}
+      - {name: avg_points, sql: "1.0 * {points_sum} / NULLIF({count}, 0)", type: number}

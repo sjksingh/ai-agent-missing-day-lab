@@ -1,0 +1,12 @@
+{"key": "M1-cube_vb_fresh-0", "judge": true, "rule": true, "cost": 0.012704}
+{"key": "M1-ch_vb_fresh-0", "judge": false, "rule": true, "cost": 0.01156}
+{"key": "M1-cube_vb-0", "judge": true, "rule": true, "cost": 0.012112}
+{"key": "M1-ch_vb-0", "judge": false, "rule": false, "cost": 0.0114}
+{"key": "M4-cube_vb-0", "judge": true, "rule": true, "cost": 0.0084922}
+{"key": "M4-cube_vb_fresh-0", "judge": true, "rule": true, "cost": 0.0083482}
+{"key": "M3-ch_vb-0", "judge": true, "rule": true, "cost": 0.0086042}
+{"key": "M3-cube_vb_fresh-0", "judge": true, "rule": true, "cost": 0.0087962}
+{"key": "M3-ch_vb_fresh-0", "judge": true, "rule": true, "cost": 0.0085402}
+{"key": "M3-cube_vb-0", "judge": true, "rule": true, "cost": 0.008572199999999999}
+{"key": "M4-ch_vb_fresh-0", "judge": true, "rule": true, "cost": 0.008180199999999999}
+{"key": "M4-ch_vb-0", "judge": false, "rule": false, "cost": 0.0070682}
