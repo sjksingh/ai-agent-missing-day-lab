@@ -1,6 +1,6 @@
 # An AI agent and a missing day: the lab
 
-One day of data never reached the clean table. Everything else looked healthy. Does Claude notice? This repo has the data, the questions, the scoring and every recorded answer behind the Medium post *Fresh Data, Wrong Answers: My AI Agent Missed a Lost Day 63 Times Out of 100*.
+One day of data never reached the clean table. Everything else looked healthy. Does Claude notice? This repo has the data, the questions, the scoring and every recorded answer behind the Medium post [Fresh Data, Wrong Answers: My AI Agent Missed a Lost Day 63 Times Out of 100](https://medium.com/@sjksingh/fresh-data-wrong-answers-my-ai-agent-missed-a-lost-day-63-times-out-of-100-60c1d849fe5d).
 
 ![Warnings by what Claude could see](graphics/fig-fix.png)
 
